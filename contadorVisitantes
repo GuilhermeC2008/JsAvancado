@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Contador de Gostei</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  margin-top: 80px;
+}
+
+button {
+  padding: 15px 25px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>📝 Blog Simples</h1>
+
+<button onclick="curtir()">Gostei 👍</button>
+
+<p id="contador">Total de cliques: 0</p>
+
+<script>
+let cliques = 0;
+
+function curtir() {
+  cliques = cliques + 1;
+
+  document.getElementById("contador").innerText =
+    "Total de cliques: " + cliques;
+}
+</script>
+
+</body>
+</html>

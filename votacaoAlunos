@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Votação da Turma</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  margin-top: 60px;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 8px;
+  cursor: pointer;
+}
+
+.resultado {
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+.ganhando {
+  font-weight: bold;
+  color: green;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🗳️ Votação da Turma</h1>
+
+<button onclick="votar('Ana')">Ana</button>
+<button onclick="votar('João')">João</button>
+<button onclick="votar('Maria')">Maria</button>
+
+<div class="resultado">
+  <p>Ana: <span id="vAna">0</span> votos</p>
+  <p>João: <span id="vJoao">0</span> votos</p>
+  <p>Maria: <span id="vMaria">0</span> votos</p>
+</div>
+
+<button onclick="mostrarGanhador()">Ver resultado</button>
+
+<p id="ganhador" class="resultado"></p>
+
+<script>
+let votos = {
+  Ana: 0,
+  Joao: 0,
+  Maria: 0
+};
+
+function votar(candidato) {
+  votos[candidato]++;
+
+  document.getElementById("vAna").innerText = votos.Ana;
+  document.getElementById("vJoao").innerText = votos.Joao;
+  document.getElementById("vMaria").innerText = votos.Maria;
+}
+
+function mostrarGanhador() {
+  let ganhador = "";
+  let maior = 0;
+
+  for (let pessoa in votos) {
+    if (votos[pessoa] > maior) {
+      maior = votos[pessoa];
+      ganhador = pessoa;
+    }
+  }
+
+  document.getElementById("ganhador").innerText =
+    "🏆 Ganhador: " + ganhador + " com " + maior + " votos";
+}
+</script>
+
+</body>
+</html>

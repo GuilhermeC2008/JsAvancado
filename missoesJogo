@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Missões do Jogo</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  margin-top: 60px;
+}
+
+input, button {
+  padding: 10px;
+  margin: 5px;
+  width: 250px;
+}
+
+li {
+  cursor: pointer;
+  margin: 8px 0;
+  padding: 8px;
+  background: #eee;
+  list-style: none;
+}
+
+.concluida {
+  text-decoration: line-through;
+  background: #b2f2bb;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🎮 Missões do Jogo</h1>
+
+<input id="missao" placeholder="Digite uma missão">
+
+<br>
+
+<button onclick="adicionar()">Adicionar missão</button>
+
+<ul id="lista"></ul>
+
+<script>
+function adicionar() {
+  let texto = document.getElementById("missao").value;
+
+  if (texto === "") {
+    alert("Digite uma missão!");
+    return;
+  }
+
+  let li = document.createElement("li");
+  li.innerText = texto;
+
+  li.addEventListener("click", function() {
+    li.classList.toggle("concluida");
+  });
+
+  document.getElementById("lista").appendChild(li);
+
+  document.getElementById("missao").value = "";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Cadastro com Validação</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  margin-top: 50px;
+}
+
+input, button {
+  padding: 10px;
+  margin: 8px;
+  width: 250px;
+}
+
+.erro {
+  color: red;
+  font-size: 14px;
+}
+
+.sucesso {
+  color: green;
+  font-size: 16px;
+  font-weight: bold;
+}
+</style>
+
+</head>
+<body>
+
+<h1>📝 Cadastro de Usuário</h1>
+
+<input id="nome" placeholder="Nome">
+<br>
+<span id="erroNome" class="erro"></span>
+<br>
+
+<input id="email" placeholder="Email">
+<br>
+<span id="erroEmail" class="erro"></span>
+<br>
+
+<button onclick="cadastrar()">Cadastrar</button>
+
+<p id="mensagem"></p>
+
+<script>
+function cadastrar() {
+  let nome = document.getElementById("nome").value;
+  let email = document.getElementById("email").value;
+
+  let erroNome = document.getElementById("erroNome");
+  let erroEmail = document.getElementById("erroEmail");
+  let mensagem = document.getElementById("mensagem");
+
+  // limpar mensagens
+  erroNome.innerText = "";
+  erroEmail.innerText = "";
+  mensagem.innerText = "";
+
+  let valido = true;
+
+  // valida nome
+  if (nome === "") {
+    erroNome.innerText = "O nome não pode estar vazio";
+    valido = false;
+  }
+
+  // valida email
+  if (email === "" || !email.includes("@")) {
+    erroEmail.innerText = "Email inválido";
+    valido = false;
+  }
+
+  // sucesso
+  if (valido) {
+    mensagem.innerText = "Cadastro realizado com sucesso!";
+    mensagem.className = "sucesso";
+
+    document.getElementById("nome").value = "";
+    document.getElementById("email").value = "";
+  }
+}
+</script>
+
+</body>
+</html>

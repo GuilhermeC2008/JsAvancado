@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora da Oficina</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  margin-top: 60px;
+}
+
+input, select, button {
+  padding: 10px;
+  margin: 5px;
+  width: 200px;
+}
+
+#resultado {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: bold;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🔧 Oficina - Calculadora</h1>
+
+<input id="num1" type="number" placeholder="Número 1">
+<br>
+
+<input id="num2" type="number" placeholder="Número 2">
+<br>
+
+<select id="operacao">
+  <option value="somar">Somar</option>
+  <option value="subtrair">Subtrair</option>
+  <option value="multiplicar">Multiplicar</option>
+  <option value="dividir">Dividir</option>
+</select>
+
+<br>
+
+<button onclick="calcular()">Calcular</button>
+
+<p id="resultado"></p>
+
+<script>
+function calcular() {
+  let n1 = Number(document.getElementById("num1").value);
+  let n2 = Number(document.getElementById("num2").value);
+  let op = document.getElementById("operacao").value;
+
+  let resultado;
+
+  if (op === "somar") {
+    resultado = n1 + n2;
+  } 
+  else if (op === "subtrair") {
+    resultado = n1 - n2;
+  } 
+  else if (op === "multiplicar") {
+    resultado = n1 * n2;
+  } 
+  else if (op === "dividir") {
+    resultado = n1 / n2;
+  }
+
+  document.getElementById("resultado").innerText = "Resultado: " + resultado;
+}
+</script>
+
+</body>
+</html>

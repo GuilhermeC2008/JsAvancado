@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Jogo de Adivinhação</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  margin-top: 60px;
+}
+
+input, button {
+  padding: 10px;
+  margin: 8px;
+  width: 200px;
+}
+
+#mensagem {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🎯 Jogo de Adivinhação</h1>
+
+<p>Tente adivinhar um número entre 1 e 20</p>
+
+<input id="palpite" type="number" placeholder="Digite seu palpite">
+<br>
+
+<button onclick="tentar()">Tentar</button>
+<button onclick="reiniciar()">Reiniciar jogo</button>
+
+<p>Tentativas: <span id="tentativas">0</span></p>
+
+<p id="mensagem"></p>
+
+<script>
+let numeroSecreto = Math.floor(Math.random() * 20) + 1;
+let tentativas = 0;
+
+function tentar() {
+  let palpite = Number(document.getElementById("palpite").value);
+  let msg = document.getElementById("mensagem");
+
+  if (palpite === "" || isNaN(palpite)) {
+    msg.innerText = "Digite um número válido!";
+    return;
+  }
+
+  tentativas++;
+  document.getElementById("tentativas").innerText = tentativas;
+
+  if (palpite > numeroSecreto) {
+    msg.innerText = "Muito alto!";
+    msg.style.color = "orange";
+  } 
+  else if (palpite < numeroSecreto) {
+    msg.innerText = "Muito baixo!";
+    msg.style.color = "blue";
+  } 
+  else {
+    msg.innerText = "🎉 Acertou!";
+    msg.style.color = "green";
+  }
+}
+
+function reiniciar() {
+  numeroSecreto = Math.floor(Math.random() * 20) + 1;
+  tentativas = 0;
+
+  document.getElementById("tentativas").innerText = tentativas;
+  document.getElementById("mensagem").innerText = "";
+  document.getElementById("palpite").value = "";
+}
+</script>
+
+</body>
+</html>
